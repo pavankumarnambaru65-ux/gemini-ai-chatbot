@@ -1,27 +1,36 @@
+
 import streamlit as st
-import google.generativeai as genai
-from dotenv import load_dotenv
-import os
+from google import genai
 
-# Load API Key
-load_dotenv()
-
-genai.configure(
-    api_key=os.getenv("GOOGLE_API_KEY")
+st.set_page_config(
+    page_title="Gemini AI Chatbot",
+    page_icon="🤖"
 )
 
-# Load Gemini Model
-model = genai.GenerativeModel("gemini-3.5-flash")
-
-# UI
 st.title("🤖 Gemini AI Assistant")
+st.write("Ask me anything!")
+
+# Secure API key configuration
+if "GOOGLE_API_KEY" not in st.secrets:
+    st.error("Gemini API key is not configured.")
+    st.stop()
+
+client = genai.Client(
+    api_key=st.secrets["GOOGLE_API_KEY"]
+)
 
 user_input = st.text_input("Ask anything")
 
 if st.button("Enter"):
-
     if user_input:
+        try:
+            with st.spinner("Generating response..."):
+                response = client.models.generate_content(
+                    model="gemini-3.5-flash",
+                    contents=user_input
+                )
 
-        response = model.generate_content(user_input)
+            st.write(response.text)
 
-        st.write(response.text)
+        except Exception as e:
+            st.error(f"Error generating response: {e}")
