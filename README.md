@@ -1,114 +1,78 @@
-# 🤖 GenAI Chatbot
+# 🤖 Gemini AI Chatbot
 
-A Generative AI Chatbot built using Python, Streamlit, and Google Gemini API.
+An AI-powered chatbot built using Python, Streamlit, and Google's Gemini API. The application provides an interactive web interface where users can ask questions and receive AI-generated responses.
 
-The application allows users to interact with Google's Gemini Large Language Model through a simple and interactive web interface.
+## 🚀 Live Demo
 
-----------------
+**Try the application:** https://gemini-ai-chatbot-tzynusbgvwlnho8ymtq8ak.streamlit.app/
 
-## 📌 Features
+## ✨ Features
 
-- Interactive Chat Interface
+- Interactive chatbot interface
 - Powered by Google Gemini
-- Real-time AI Responses
-- Streamlit Web Application
-- Easy-to-use UI
-- Fast Response Generation
+- Natural language question answering
+- Real-time response generation
+- Secure API key management using Streamlit Secrets
+- Cloud deployment using Streamlit Community Cloud
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
-|------------|---------|
-| Python | Programming Language |
-| Streamlit | Web Framework |
-| Google Gemini API | Large Language Model |
-| python-dotenv | Environment Variables |
+|---|---|
+| Python | Programming language |
+| Streamlit | Web application framework |
+| Google Gemini API | Generative AI model |
+| Google Gen AI SDK | Gemini API integration |
+| Streamlit Community Cloud | Application deployment |
 
-## 🏗️ Architecture
+## 🏗️ Application Architecture
 
-```text
-User
-   │
-   ▼
-Streamlit UI
-   │
-   ▼
-Gemini API
-   │
-   ▼
-AI Response
-```
+User Input → Streamlit Interface → Google Gemini API → AI Response → User
 
-## 🚀 Installation
+## ⚙️ Run Locally
 
-### Clone Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/pavankumarnambaru65-ux/GENAI-CHATBOT.git
+git clone https://github.com/pavankumarnambaru65-ux/gemini-ai-chatbot.git
 ```
 
-### Navigate
+### 2. Navigate to the project
 
 ```bash
-cd GENAI-CHATBOT
+cd gemini-ai-chatbot
 ```
 
-### Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### Activate
-
-macOS/Linux
-
-```bash
-source venv/bin/activate
-```
-
-Windows
-
-```bash
-venv\Scripts\activate
-```
-
-### Install Dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 🔑 Environment Variables
+### 4. Configure API Key
 
-Create a `.env` file.
+Create `.streamlit/secrets.toml`:
 
-```env
-GOOGLE_API_KEY=YOUR_API_KEY
+```toml
+GOOGLE_API_KEY = "YOUR_GEMINI_API_KEY"
 ```
 
-## ▶️ Run the Application
+### 5. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-## 💬 Sample Prompts
+## 🔐 Security
 
-- Explain Artificial Intelligence.
-- Write a Python program to reverse a string.
-- What is Generative AI?
-- Explain Machine Learning in simple terms.
-- Write an SQL query to find duplicate records.
+The Gemini API key is stored securely using Streamlit Secrets and is not included in the public source code.
 
 ## 👨‍💻 Author
 
 **Pavan Kumar**
 
-GitHub:
-https://github.com/pavankumarnambaru65-ux
+GitHub: https://github.com/pavankumarnambaru65-ux
 
 ## ⭐ Support
 
-If you found this project useful, please give it a ⭐ on GitHub.
-
+If you find this project useful, consider giving the repository a star!
